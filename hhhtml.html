@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Furniture — Home</title>
+  <style>
+    :root{
+      --primary:#2b6cb0;
+      --dark:#0f1724;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --glass: rgba(255,255,255,0.06);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Jost', sans-serif;background:linear-gradient(180deg,#f7fbff 0%, #ffffff 100%);color:var(--dark)}
+
+    /* NAVBAR */
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:#fff;box-shadow:0 2px 8px rgba(15,23,36,0.06);position:sticky;top:0;z-index:40}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--primary)}
+    .brand .logo{width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,var(--primary),#81b3e6);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
+    .nav-links{display:flex;gap:18px;align-items:center}
+    .nav-links a{color:var(--dark);text-decoration:none;padding:8px;border-radius:6px}
+    .nav-links a:hover{background:var(--glass)}
+    .cta{padding:8px 12px;background:var(--primary);color:#fff;border-radius:8px;text-decoration:none}
+    .hamburger{display:none;border:0;background:transparent;font-size:22px}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1fr 480px;gap:30px;align-items:center;padding:40px 20px;max-width:1200px;margin:20px auto}
+    .hero-left h1{font-size:34px;margin:0 0 12px}
+    .hero-left p{color:var(--muted);line-height:1.6}
+    .hero-right{border-radius:12px;overflow:hidden;background:#eee}
+    .hero-right img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* ABOUT + CARDS */
+    .about{max-width:1200px;margin:20px auto;padding:20px}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+    .about .card-list{display:flex;flex-direction:column;gap:14px}
+    .card{display:flex;gap:12px;background:#fff;border-radius:12px;padding:12px;box-shadow:0 6px 18px rgba(15,23,36,0.06);align-items:center}
+    .card img{width:120px;height:90px;object-fit:cover;border-radius:8px}
+    .card .meta{flex:1}
+    .card .meta h3{margin:0 0 6px;font-size:16px}
+    .card .meta p{margin:0;color:var(--muted);font-size:14px}
+    .card .btn{padding:8px 10px;background:var(--primary);color:#fff;border-radius:8px;border:0;cursor:pointer}
+
+    /* CONTACT */
+    .contact{max-width:1200px;margin:20px auto;padding:20px}
+    .contact .wrap{display:grid;grid-template-columns:1fr 380px;gap:18px}
+    form{background:#fff;padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,36,0.06)}
+    form label{display:block;margin-bottom:6px;font-weight:600}
+    form input, form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ef;margin-bottom:10px}
+    form button{padding:10px 14px;background:var(--primary);color:#fff;border:0;border-radius:8px;cursor:pointer}
+
+    .contact-info{background:#fff;padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(15,23,36,0.06)}
+
+    /* HELP */
+    .help{max-width:1200px;margin:20px auto;padding:20px}
+    .faq{display:grid;gap:10px}
+    .faq-item{background:#fff;padding:12px;border-radius:10px;cursor:pointer}
+    .faq-item h4{margin:0}
+    .faq-item p{margin:8px 0 0;color:var(--muted);display:none}
+
+    /* FOOTER */
+    footer{margin-top:30px;padding:20px;background:#0b1220;color:#fff}
+    .footer-grid{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;gap:18px;align-items:center}
+
+    /* MODAL */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.5);z-index:60}
+    .modal .panel{background:#fff;padding:18px;border-radius:12px;max-width:720px;width:94%}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .about-grid{grid-template-columns:1fr}
+      .contact .wrap{grid-template-columns:1fr}
+    }
+    @media (max-width:760px){
+      .nav-links{display:none}
+      .hamburger{display:block}
+      .hero-left h1{font-size:26px}
+      .card img{width:90px;height:66px}
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="brand">
+      <div class="logo">F</div>
+      <div>
+        <div>Furniture</div>
+        <div style="font-size:12px;color:var(--muted);font-weight:500">Quality Home Goods</div>
+      </div>
+    </div>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#help">Help</a>
+      <a class="cta" href="#contact">Order Now</a>
+    </nav>
+
+    <button class="hamburger" id="hambBtn" aria-label="menu">☰</button>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="hero">
+      <div class="hero-left">
+        <h1>Stylish & Comfortable Furniture for Your Home</h1>
+        <p>Humare paas premium quality sofas, beds aur dining sets hain jo aapke ghar ko cozy aur modern banayenge. Responsive designs, reliable delivery aur best prices.</p>
+        <p style="margin-top:14px"><a class="cta" href="#about">Discover Collection</a></p>
+      </div>
+      <div class="hero-right">
+        <img src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Furniture Image">
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h2>About Our Furniture</h2>
+        <p style="color:var(--muted);font-size:14px">Handmade. Durable. Stylish.</p>
+      </div>
+
+      <div class="about-grid">
+        <div>
+          <p style="color:var(--muted);line-height:1.7">Hamari company 10 saal se high-quality furniture banati hai. Har piece ko dhyaan se design aur test kia jata hai taaki comfort aur durability dono milein. Hum sustainable woods aur non-toxic finishes use karte hain.</p>
+          <p style="margin-top:12px;color:var(--muted)">Free delivery within city limits aur 1 saal warranty sabhi items par.</p>
+        </div>
+
+        <div class="card-list">
+          <!-- Card 1 -->
+          <div class="card">
+            <img src="https://images.pexels.com/photos/1866149/pexels-photo-1866149.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Sofa">
+            <div class="meta">
+              <h3>Luxury Sofa</h3>
+              <p>Comfortable 3-seater sofa with premium fabric and solid wood frame.</p>
+            </div>
+            <button class="btn" data-item="Luxury Sofa">View</button>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="card">
+            <img src="https://images.pexels.com/photos/545012/pexels-photo-545012.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Bed">
+            <div class="meta">
+              <h3>Comfort Bed</h3>
+              <p>King-size bed with ergonomic design and storage drawers.</p>
+            </div>
+            <button class="btn" data-item="Comfort Bed">View</button>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="card">
+            <img src="https://images.pexels.com/photos/279719/pexels-photo-279719.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Dining">
+            <div class="meta">
+              <h3>Dining Set</h3>
+              <p>Elegant 6-seater dining table made from sustainably sourced wood.</p>
+            </div>
+            <button class="btn" data-item="Dining Set">View</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <form id="contactForm">
+          <h3>Contact Us</h3>
+          <label for="name">Name</label>
+          <input id="name" name="name" required placeholder="Aapka naam">
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required placeholder="example@mail.com">
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Aapka sawal ya order details"></textarea>
+
+          <button type="submit">Send Message</button>
+        </form>
+
+        <div class="contact-info">
+          <h3>Store Info</h3>
+          <p style="color:var(--muted)">Address: 123, Home Street, City Name</p>
+          <p style="color:var(--muted)">Phone: +91 98765 43210</p>
+          <p style="color:var(--muted)">Email: support@furniture.example</p>
+
+          <div style="margin-top:12px">
+            <strong>Opening Hours</strong>
+            <p style="color:var(--muted);margin:6px 0">Mon - Sat: 10:00 - 19:00</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HELP -->
+    <section id="help" class="help">
+      <h3>Help / FAQ</h3>
+      <div class="faq">
+        <div class="faq-item">
+          <h4>Delivery time kya hai?</h4>
+          <p>City delivery ke liye 3-5 working days. Outstation ke liye 7-12 din, location ke anusar.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Return policy kya hai?</h4>
+          <p>14 din ke andar product return kar sakte hain agar manufacturing defect ho. Custom pieces non-returnable.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Warranty kitni milti hai?</h4>
+          <p>Sabhi products par 1 saal manufacturing warranty di jati hai.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODAL (for card view) -->
+    <div class="modal" id="itemModal" aria-hidden="true">
+      <div class="panel">
+        <button id="closeModal" style="float:right;border:0;background:transparent;font-size:18px">✖</button>
+        <h3 id="modalTitle">Item</h3>
+        <p id="modalBody" style="color:var(--muted)">Details about the item will appear here.</p>
+        <div style="margin-top:10px">
+          <button class="cta" id="orderBtn">Order Now</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <strong>Furniture</strong>
+        <div style="font-size:13px;color:rgba(255,255,255,0.8)">© 2025 Furniture — All rights reserved</div>
+      </div>
+      <div style="font-size:14px;color:rgba(255,255,255,0.78)">Designed with ♥ for comfortable homes</div>
+    </div>
+  </footer>
+
+  <script>
+    const hamb = document.getElementById('hambBtn');
+    const navLinks = document.getElementById('navLinks');
+    hamb.addEventListener('click', ()=>{
+      if(navLinks.style.display === 'flex') navLinks.style.display = '';
+      else navLinks.style.display = 'flex';
+    });
+
+    const btns = document.querySelectorAll('.card .btn');
+    const modal = document.getElementById('itemModal');
+    const closeModal = document.getElementById('closeModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const orderBtn = document.getElementById('orderBtn');
+
+    btns.forEach(b=>{
+      b.addEventListener('click', (e)=>{
+        const item = e.currentTarget.getAttribute('data-item');
+        modalTitle.textContent = item;
+        modalBody.textContent = item + ' ke baare mein aur information. Is item ko order karne ke liye below button press karein.';
+        modal.style.display = 'flex';
+        modal.setAttribute('aria-hidden','false');
+      })
+    });
+
+    closeModal.addEventListener('click', ()=>{ modal.style.display = 'none'; modal.setAttribute('aria-hidden','true'); });
+    modal.addEventListener('click', (ev)=>{ if(ev.target === modal){ modal.style.display = 'none'; modal.setAttribute('aria-hidden','true'); } });
+
+    orderBtn.addEventListener('click', ()=>{
+      window.location.hash = '#contact';
+      modal.style.display = 'none';
+      document.getElementById('name').focus();
+    });
+
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email){
+        alert('Please fill name and valid email.');
+        return;
+      }
+      alert('Thank you, ' + name + '! Hum aapse jald contact karenge.');
+      form.reset();
+    });
+
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(it=>{
+      it.addEventListener('click', ()=>{
+        const p = it.querySelector('p');
+        const open = p.style.display === 'block';
+        faqItems.forEach(x=>{ x.querySelector('p').style.display = 'none'; });
+        p.style.display = open ? 'none' : 'block';
+      });
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target){
+          e.preventDefault();
+          target.scrollIntoView({behavior:'smooth',block:'start

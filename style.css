@@ -1,0 +1,192 @@
+*{
+    padding: 0%;
+    margin: 0%;
+    box-sizing: border-box;
+    
+}
+nav{
+    background-color: #333;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+nav ul{
+    display: flex;
+    list-style: none;
+}
+nav ul li{
+    margin-right: 20px;
+}
+nav ul li a{
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+}
+.home{
+    padding: 60px;
+    text-align: center;
+    background-color: #f4f4f4;
+}
+.home p{
+    font-size: 20px;
+    padding: 20px;
+    text-transform: capitalize;
+}
+.about{
+    padding: 80px;
+    text-align: center;
+    background-color: #f4f4f4;
+    margin-top: 10px;
+   
+}
+.flex{
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+}
+.about h2{
+    font-size: 2rem;
+    text-decoration: underline;
+
+    
+}
+.flex p{
+    width: 50%;
+    font-size: 30px;
+    margin-right: 30px;
+
+}
+.flex img{
+    width: 250px;
+    border-radius: 50%;
+}
+.contact{
+    padding: 80px;
+    background-color: #f4f4f4;
+    margin-top: 20px;
+}
+.contact h2{
+    font-size: 20px;
+    text-decoration: underline;
+    text-align: center;
+}
+.contact form{
+    max-width: 400px;
+    margin: auto;
+    margin-top: 10px;
+     padding: 20px;
+     border-radius: 20px;
+    background:linear-gradient(red,black);
+}
+.contact form input,textarea{
+    width: 100%;
+    margin-top: 20px;
+    padding: 10px;
+    border: 3px solid gray;
+   
+}
+nav #btn{
+    font-size: 20px;
+    display: none;
+}
+.contact form button{
+        padding: 10px 20px;
+        background-color: #333;
+        color: white;
+        border: none;
+        cursor: pointer;
+        margin-top: 10px;
+        border-radius: 20px;
+
+}
+.div{
+    display: none;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*Tablet view*/
+@media(max-width:768px){
+    .home, .contact, .about {
+        padding: 40px 20px;
+    }
+}
+
+/*Mobile view*/
+@media(max-width:480px){
+     nav ul{
+        display: none;
+    }
+    .div{
+        display: none;
+    }
+     .div ul{
+        flex-direction: column;
+        list-style: none;
+        
+    }
+    .div.active{
+    display: block;
+}
+     .div ul li{
+        padding: 20px;
+    }
+    .div ul li a {
+        color: red;
+        display: block;
+        background-color: yellowgreen;
+        padding: 10px;
+        font-size: 20px;
+        text-decoration: none;
+    }
+    nav #btn{
+        display: block;
+        width: 25px;
+    }
+    .flex{
+        display: flex;
+        flex-direction: column;
+    }
+    .about .flex img{
+        margin-top: 20px;
+    }
+    .about .flex p{
+        font-size: 20px;
+        margin-top: 20px;
+    }
+    .home h1{
+        font-size: 24px;
+    }
+    .home p{
+        font-size: 14px;
+    }
+    .about img{
+        width: 120px;
+    }
+    button{
+        width: 100%;
+    }
+}
